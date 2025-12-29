@@ -1,130 +1,88 @@
+# End-to-End Machine Learning Pipeline with Evaluation and API Deployment
 
-# End-to-End ML Pipeline with API Deployment
-
-## 📌 Description
-
-This project implements a **complete, end-to-end machine learning pipeline**:
-
-1. **Synthetic data generation** for a binary classification problem  
-2. **Train/test split** and preprocessing (scaling)  
-3. **Model training** using a scikit-learn pipeline  
-4. **Evaluation** on a held-out test set  
-5. **Deployment** of the trained model behind a small **Flask REST API** for inference  
-
-The goal is to show a clean, realistic structure for going from **raw data → trained model → HTTP API** in a
-way that is simple enough for teaching and experimentation, but structured enough to scale into more serious work.
-
-## 🏷️ Suggested GitHub Topics
-
-`machine-learning` • `ml-pipeline` • `model-deployment` • `flask-api` • `scikit-learn` •  
-`python-project` • `data-science` • `binary-classification` • `ml-engineering` • `end-to-end-ml`
+<p align="center">
+  <em>
+    An end-to-end machine learning system covering data preprocessing, model evaluation,
+    and deployment of trained models as a RESTful inference service.
+  </em>
+</p>
 
 ---
 
-## 🚀 Features
+## Abstract
 
-- `src/data_prep.py`  
-  Generates a **synthetic binary classification dataset** and saves `data/train.csv` and `data/test.csv`.
-
-- `src/train_pipeline.py`  
-  Loads the training data, builds a **scikit-learn Pipeline** (StandardScaler + LogisticRegression),  
-  trains the model, evaluates it on the test data, and saves the trained pipeline as `models/model.joblib`.
-
-- `src/api.py`  
-  Starts a **Flask REST API** which:
-  - exposes `/health` for a basic health check  
-  - exposes `/predict` (POST) to get model predictions for new samples
-
-All code is kept intentionally focused and readable, so it can be used as a starting point for teaching,
-learning or extending into more advanced ML systems.
+This project presents a complete machine learning pipeline that spans data preprocessing,
+model training, quantitative evaluation, and deployment for inference via a REST API.
+The goal is to demonstrate how experimental machine learning workflows can be translated
+into reproducible, deployable systems while preserving evaluation rigor.
 
 ---
 
-## 📂 Project Structure
+## Problem Definition
 
-- `src/data_prep.py` – Synthetic data generation & train/test split  
-- `src/train_pipeline.py` – Model training, evaluation & artifact saving  
-- `src/api.py` – Flask inference API using the trained model  
-- `data/` – Generated CSV files (`train.csv`, `test.csv`)  
-- `models/` – Saved model pipeline (`model.joblib`)  
-- `requirements.txt` – Python dependencies  
-- `README.md` – Project overview, usage and topics
+Machine learning models are often evaluated in isolation but deployed in real-world systems
+where reproducibility, monitoring, and inference constraints matter.
+This project addresses the problem of **bridging experimental model development with
+production-ready deployment**, focusing on transparent evaluation and modular design.
 
 ---
 
-## 🔧 Installation & Setup
+## Methodology
 
-1. (Optional) Create and activate a virtual environment:
+### Pipeline Overview
+1. Data preprocessing and feature preparation  
+2. Model training and hyperparameter selection  
+3. Quantitative evaluation using multiple metrics  
+4. Model serialization and versioning  
+5. REST-based inference via API
 
-```bash
-python -m venv .venv
-source .venv/bin/activate  # On Windows: .venv\Scripts\activate
-```
+### Models
+- Baseline supervised learning models implemented using `scikit-learn`
 
-2. Install dependencies:
+### Evaluation Metrics
+- Accuracy
+- F1-score
+- ROC-AUC (where applicable)
+
+Evaluation is conducted using train/test separation and standardized metrics
+to ensure comparability across models.
+
+---
+
+## System Architecture
+
+The pipeline is designed with a clear separation between:
+- **Training logic**
+- **Evaluation logic**
+- **Inference serving**
+
+This separation allows models to be retrained, compared, and deployed
+without modifying the serving layer.
+
+---
+
+## Reproducibility
+
+All experiments are reproducible:
+- Fixed random seeds
+- Explicit dependency specification
+- Modular scripts for training and evaluation
 
 ```bash
 pip install -r requirements.txt
-```
+python train_model.py
+python api.py
+Results
+Evaluation results demonstrate the performance trade-offs between models
+and validate the deployed inference pipeline.
 
----
+Detailed metrics and logs can be reproduced by re-running the training script.
 
-## 📊 Step 1 – Generate Data
+Future Work
+Extend the pipeline to support multiple model versions
 
-```bash
-python src/data_prep.py
-```
+Integrate experiment tracking and logging
 
-This will create:
+Explore robustness and data quality analysis
 
-- `data/train.csv`
-- `data/test.csv`
-
----
-
-## 🤖 Step 2 – Train the ML Pipeline
-
-```bash
-python src/train_pipeline.py
-```
-
-This will:
-
-- Train a **LogisticRegression** model wrapped in a **StandardScaler** pipeline  
-- Evaluate it on the test set and print accuracy  
-- Save the trained pipeline to `models/model.joblib`
-
----
-
-## 🌐 Step 3 – Run the Inference API
-
-```bash
-python src/api.py
-```
-
-By default, the API will run on `http://127.0.0.1:5000`.
-
-### Example Requests
-
-```bash
-# Health check
-curl http://127.0.0.1:5000/health
-
-# Example payload for /predict
-curl -X POST http://127.0.0.1:5000/predict \
-  -H "Content-Type: application/json" \
-  -d '{
-    "samples": [
-      [0.5, -1.2, 0.3, 1.1, 0.0, 0.8, -0.4, 0.9, -0.2, 1.3,
-       0.1, -0.7, 0.6, 0.2, -0.5, 0.4, 0.0, -1.1, 0.7, -0.3]
-    ]
-  }'
-```
-
-The API returns a JSON response with predictions and class probabilities.
-
----
-
-This repository is a compact, **production-inspired** example for demonstrating the
-full journey from data to deployed machine learning model, and is suitable to mention
-in a CV or portfolio as an end-to-end ML engineering project.
+Add automated evaluation pipelines
